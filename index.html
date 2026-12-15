@@ -346,13 +346,25 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             margin-bottom: 10px;
-            border: 2px solid #84b0f2;
-            box-shadow: 4px 4px 0 #000;
         }
         .blog-video video {
             width: 100%;
             height: 100%;
             display: block;
+        }
+        .blog-video.vertical {
+            aspect-ratio: 9 / 16;
+            width: 48%;
+        }
+        .blog-video-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .blog-video-row .blog-video {
+            flex: 1;
+            aspect-ratio: 9 / 16;
+            margin-bottom: 0;
         }
 
         /* Generic popup content */
@@ -594,9 +606,40 @@
 
                 <div class="blog-entry open">
                     <div class="blog-entry-header">
-                        <span class="blog-date">&gt; 2026.09.18<span
+                        <span class="blog-date">&gt; 2026.12.13<span
                         class="tag-new-inline" id="blog-entry-new">[new!]</span></span>
                         <span class="blog-toggle">[-]</span>
+                    </div>
+                    <div class="blog-entry-body">
+                        <p>time for another entry and it's december already, holy moly!! i miss the world cup summer vibes (#allezlesbleus). due to el nino the weather has been feeling quite warm considering it's mid-december. no snow on the ground, no ice either, I won't say I love this nor would I say I overly hate this. One thing I'll say for sure though is that no snow on Christmas will definitely feel weird. So hopefully we get some snow on the way until then!</p>
+                        <br>
+                        <p>Hmm, little random but I think human emotions are so raw and fascinating. I have a journal aside from this and it's really interesting to look back at past entires and see how i'm able to have these intricate feelings. Everyone possesses different feelings based on things that have happened to them, what they've seen, what they've read about, emotions are like mosaics. So complex and beautiful at the same time. i dunno, it's really cool to me c: the brain is so cool, da human body is so cool, maybe that's why I love biology so much (and why i'm taking it next semester!!!). i think journaling is literally the best thing people can do for themselves imo.</p>
+                        <br>
+                        <p>ah, update on my kendama skillz!! i've had the summer + fall to work more on my kendama skills so I'll put some videos in this entry to show. I got better at stall tricks which are so very hard but they're really cool once you get them down! i never thought you could use a kendama in such a way. okay I was going to put three different clips but maybe i'll just choose one... </p>
+                        <br>
+                        <p>anyhow, that's it for now. i'm actually excited for my upcoming academic semester, is that weird? i kinda miss studying</p>
+                        <br>
+                        <p> Happy holidays everyone!! :]</p>
+                        <p>- saldon!</p>
+                        <br>
+                        <p>(top video is from a camping trip, bottom left is me doing a lunar to spike, and bottom right is a costco cookie jar i found very amusing and epic! i would give him all my cookies!)</p>
+                        <div class="blog-video">
+                            <video src="assets/blog/bonecho_nature.mp4" controls></video>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-bottom:10px; align-items:flex-start;">
+                            <div class="blog-video vertical" style="margin-bottom:0; flex-shrink:0;">
+                                <video src="assets/blog/lunar.mov" controls></video>
+                            </div>
+                            <img src="assets/blog/cookiejariwant.jpg" alt="cookie jar i want" style="flex:1; min-width:0; width:0; object-fit:cover; align-self:stretch;">
+                        </div>
+                        <p>- saldon!</p>
+                    </div>
+                </div>
+
+                <div class="blog-entry">
+                    <div class="blog-entry-header">
+                        <span class="blog-date">&gt; 2026.09.18</span>
+                        <span class="blog-toggle">[+]</span>
                     </div>
                     <div class="blog-entry-body">
                         <p>my neighborhood has a ton of dogs and it's funny when one dog starts barking and all the other dogs start barking from their backyards, it's like a little orchestra!</p>
@@ -610,7 +653,7 @@
                 <div class="blog-entry">
                     <div class="blog-entry-header">
                         <span class="blog-date">&gt; 2026.06.09</span>
-                        <span class="blog-toggle">[-]</span>
+                        <span class="blog-toggle">[+]</span>
                     </div>
                     <div class="blog-entry-body">
                         <div class="blog-video">
@@ -949,16 +992,23 @@
         // --- [new!] blog tag ---
         const newTag = document.querySelector('.tag-new');
         const newTagEntry = document.getElementById('blog-entry-new');
-        if (localStorage.getItem('blogSeen') === 'true') {
+        if (localStorage.getItem('blogSeen_20261213') === 'true') {
             newTag.style.visibility = 'hidden';
             if (newTagEntry) newTagEntry.style.visibility = 'hidden';
+        }
+
+        // --- Popup z-index management ---
+        let topZ = 100;
+        function bringToFront(popup) {
+            topZ += 1;
+            popup.style.zIndex = topZ;
         }
 
         // --- Popups ---
         document.querySelectorAll('.nav-links p[data-popup]').forEach(link => {
             link.addEventListener('click', () => {
                 if (link.dataset.popup === 'blog') {
-                    localStorage.setItem('blogSeen', 'true');
+                    localStorage.setItem('blogSeen_20261213', 'true');
                     newTag.style.visibility = 'hidden';
                 }
                 const popup = document.getElementById('popup-' + link.dataset.popup);
@@ -969,6 +1019,7 @@
                     return;
                 }
                 popup.classList.add('open');
+                bringToFront(popup);
                 if (!popup.dataset.positioned) {
                     popup.dataset.positioned = 'true';
                     requestAnimationFrame(() => {
@@ -1030,6 +1081,10 @@
                     newTagEntry.style.visibility = 'hidden';
                 }
             });
+        });
+
+        document.querySelectorAll('.popup-window').forEach(popup => {
+            popup.addEventListener('mousedown', () => bringToFront(popup));
         });
 
         document.querySelectorAll('.popup-titlebar').forEach(bar => {
