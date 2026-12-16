@@ -205,18 +205,6 @@
         .icon-linkedin  { width: 24px; height: 24px; fill: var(--icon); cursor: pointer; transition: transform 0.1s ease; }
         .icon-github:hover, .icon-youtube:hover, .icon-linkedin:hover { transform: scale(1.2); }
 
-        .footer-copyright {
-            margin-top: min(25px, 2vh);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-family: 'Dokdo', cursive;
-            font-size: 19px;
-            color: var(--text);
-            white-space: nowrap;
-        }
-
-        .icon-copyright { width: 12px; height: 12px; fill: var(--icon); }
 
         @font-face {
             font-family: 'NintendoDS';
@@ -467,6 +455,59 @@
             max-width: 200px;
             white-space: normal;
         }
+
+        @media (max-width: 600px) {
+            .me-idle {
+                width: min(260px, 60vw);
+                height: min(260px, 60vw);
+            }
+            .ground-container {
+                width: min(260px, 60vw);
+            }
+            .welcome-text {
+                white-space: nowrap;
+                font-size: clamp(13px, 3.7vw, 15px);
+            }
+            .intro-text {
+                white-space: normal;
+                text-align: center;
+                max-width: 90vw;
+                font-size: clamp(13px, 3.7vw, 15px);
+            }
+            .hint-click {
+                display: none;
+            }
+            .hint-counter {
+                top: 8px;
+                max-width: 55vw;
+                white-space: normal;
+                line-height: 1.4;
+            }
+            .popup-window {
+                min-width: unset !important;
+                width: calc(100vw - 20px) !important;
+                max-width: calc(100vw - 20px) !important;
+                left: 10px !important;
+                top: 10vh !important;
+                resize: none !important;
+                max-height: 80vh !important;
+            }
+            #popup-projects.open {
+                width: calc(100vw - 20px) !important;
+                height: auto !important;
+            }
+            .popup-body {
+                grid-template-columns: 1fr !important;
+            }
+            #coop-link {
+                left: 50% !important;
+                transform: translateX(-50%);
+                top: 15% !important;
+            }
+            .footer {
+                margin-bottom: 50px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -481,7 +522,7 @@
         </div>
 
         <!-- coop work term reports -->
-        <a href="s26_coop.html" style="position:absolute; left:800px; top:80px; display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none;">
+        <a id="coop-link" href="s26_coop.html" style="position:absolute; left:800px; top:80px; display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none;">
             <img src="assets/gifs/file_folder.gif" alt="file folder gif">
             <span style="font-family:'NintendoDS',monospace; font-size:16px; color:var(--text); text-align:center; white-space:nowrap;">co-op work term reports here! :D</span>
         </a>
@@ -495,7 +536,7 @@
         <p class="hint-counter">global saldon trick counter: ...</p>
 
         <!-- Music toggle (top-right) -->
-        <button class="music-toggle" id="music-toggle">♫ bgm [click anywhere to start]</button>
+        <button class="music-toggle" id="music-toggle">♫ bgm [off]</button>
         <button class="dark-toggle" id="dark-toggle">◑ dark [off]</button>
 
         <!-- Background music -->
@@ -740,13 +781,6 @@
                     </svg>
                 </a>
             </div>
-            <div class="footer-copyright">
-                <!-- Copyright circle (Bootstrap Icons) -->
-                <svg class="icon-copyright" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-                    <path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8Zm15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-8.146 3.992c-1.212 0-1.927-.92-1.927-2.801V8.054c0-1.862.715-2.8 1.927-2.8.448 0 .84.146 1.146.41.305.26.51.634.64 1.12l-.803.25c-.087-.339-.226-.594-.415-.768a.993.993 0 0 0-.668-.237c-.4 0-.766.158-1.006.479-.24.32-.37.802-.37 1.456v1.03c0 .67.13 1.156.38 1.49.248.333.617.508 1.005.508.265 0 .515-.09.704-.258.19-.168.332-.42.424-.748l.821.262c-.155.556-.39.977-.713 1.245-.322.268-.712.404-1.148.404"/>
-                </svg>
-                2025 saldon Topjor
-            </div>
         </div>
 
     </div>
@@ -806,7 +840,9 @@
             musicBtn.textContent = '♫ bgm [on]';
         }
 
-        document.addEventListener('click', startMusic, { once: true });
+        if (window.innerWidth > 600) {
+            document.addEventListener('click', startMusic, { once: true });
+        }
 
         musicBtn.addEventListener('click', (e) => {
             e.stopPropagation();
